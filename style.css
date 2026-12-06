@@ -1,0 +1,63 @@
+/* Palette taken from the cover artwork */
+:root{
+  --emerald:#2F4A32;      /* deep green from the frame */
+  --emerald-dark:#1F3323;
+  --gold:#A9822F;         /* antique gold */
+  --parchment:#F3E9CF;    /* page background */
+  --parchment-deep:#E8D9AE;
+  --burgundy:#7A2230;     /* poinsettia red */
+  --ink:#24301F;          /* body text */
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parchment);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;
+  padding-bottom:env(safe-area-inset-bottom,0)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}
+
+/* Cover: artwork fills the screen, text sits in the calm parchment centre */
+.cover{min-height:100svh;background-color:var(--emerald-dark);background-repeat:no-repeat;
+  background-position:center;background-size:cover;display:grid;place-items:center;text-align:center;
+  color:var(--emerald);position:relative;padding-top:env(safe-area-inset-top,0)}
+@media (min-aspect-ratio:3/4){ .cover{background-size:auto 100%} }  /* wide screens: show the whole frame */
+.cover::before{display:none}
+.cover-inner{position:relative;padding:0 1rem;transform:translateY(4%)}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.5rem,15vw,7.5rem);line-height:.95;margin:.3em 0;color:var(--emerald-dark)}
+.small{letter-spacing:.2em;font-size:.85rem;margin:0;color:var(--emerald)}
+.scroll-hint{display:none;position:absolute;bottom:2.5rem;left:0;right:0;text-align:center;color:var(--parchment);font-size:.8rem;letter-spacing:.15em}
+
+.block{max-width:640px;margin:0 auto;padding:5rem 1.5rem;text-align:center}
+.block{position:relative}
+.block + .block{border-top:1px solid var(--gold)}
+/* Decorative arch from the artwork, sitting on each divider line */
+.block + .block::before{content:"";position:absolute;top:0;left:50%;width:150px;height:105px;
+  transform:translate(-50%,-50%);background:url("images/divider-arch.jpg") center/contain no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,7vw,3rem);margin:0 0 1rem;color:var(--emerald)}
+.lead{font-family:var(--serif);font-size:1.5rem;margin:0 0 2rem}
+
+.countdown{display:flex;justify-content:center;gap:2rem}
+.countdown div{display:flex;flex-direction:column}
+.countdown b{font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--burgundy)}
+.countdown span{font-size:.85rem}
+
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:760px}
+.photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--gold);padding:6px;background:var(--parchment-deep)}
+.wide{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.5rem;border:1px solid var(--gold);padding:6px;background:var(--parchment-deep)}
+
+.timeline{list-style:none;padding:0;margin:0 0 1.5rem;text-align:left;display:inline-block}
+.timeline li{padding:.5rem 0;border-bottom:1px solid var(--gold);font-family:var(--serif);font-size:1.3rem}
+.timeline time{display:inline-block;width:5rem;color:var(--burgundy);font-family:var(--sans);font-size:1rem}
+
+.btn{display:inline-block;padding:.9rem 2rem;border:1px solid var(--emerald);color:var(--emerald);text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--emerald);color:var(--parchment)}
+footer{text-align:center;padding:4rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--emerald)}
+footer p{margin:0;padding:0 1rem}
+/* Floral banner from the artwork; its top edge fades into the parchment */
+footer::after{content:"";display:block;margin-top:2.5rem;aspect-ratio:1086/438;background:url("images/footer-florals.jpg") center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28%);mask-image:linear-gradient(to bottom,transparent 0,#000 28%)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
