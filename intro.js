@@ -10,10 +10,11 @@
     de.classList.add('intro-on','intro-gate');
     setTimeout(function(){ if(!document.querySelector('.intro')) de.classList.remove('intro-on','intro-gate'); },12000);   // safety net
     function build(){
+      var TX=window.CARD_TEXT||{tag:'We\u2019re getting married',date:'19 April 2027'};
       var o=document.createElement('div'); o.className='intro ready';
       o.innerHTML='<video class="intro-v" muted playsinline preload="auto" poster="images/intro-poster.jpg">'+
         '<source src="video/intro.mp4?v=2" type="video/mp4"><source src="video/intro.webm?v=2" type="video/webm"></video>'+
-        '<div class="intro-names"><p class="intro-small">We\u2019re getting married</p><h1>Meenu &amp; Rohin</h1><p class="intro-small">19 April 2027</p></div>'+
+        '<div class="intro-names"><p class="intro-small">'+TX.tag+'</p><h1>Meenu &amp; Rohin</h1><p class="intro-small">'+TX.date+'</p></div>'+
         '<p class="intro-tap">Tap to begin<span class="intro-note">best with sound on</span></p>';
       document.body.appendChild(o);
       var v=o.querySelector('video'), tap=o.querySelector('.intro-tap'), done=false, started=false, ended=false, t0=0;
