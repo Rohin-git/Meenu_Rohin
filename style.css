@@ -1,0 +1,223 @@
+/* Palette taken from the cover artwork */
+:root{
+  --emerald:#2F4A32;      /* deep green from the frame */
+  --emerald-dark:#1F3323;
+  --gold:#A9822F;         /* antique gold */
+  --parchment:#F3E9CF;    /* page background */
+  --parchment-deep:#E8D9AE;
+  --burgundy:#7A2230;
+  --cover-ink:#4A1620;    /* deep wine, readable on parchment and green */     /* poinsettia red */
+  --ink:#24301F;          /* body text */
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parchment);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;
+  padding-bottom:env(safe-area-inset-bottom,0)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}
+
+/* Cover: artwork fills the screen, text sits in the calm parchment centre */
+.cover{--W:100vw;aspect-ratio:3/4;background:var(--parchment) !important;display:grid;place-items:center;text-align:center;
+  color:var(--cover-ink);position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0)}
+/* Artwork layer: on phones the whole frame is shown, so the borders are never cropped */
+.cover::before{content:"";position:absolute;inset:0;background:url("images/hero.jpg?v=3") center/100% 100% no-repeat}
+/* Wide screens: the full-height frame sits centred on the parchment page */
+@media (min-aspect-ratio:3/4){
+  .cover{aspect-ratio:auto;min-height:100svh;--W:calc(100svh*.75)}
+  .cover::before{inset:0 auto 0 50%;width:calc(100svh*.75);transform:translateX(-50%);box-shadow:0 0 36px rgba(70,55,20,.28)}
+}
+/* Phones: the cover fills the whole screen using the extended artwork (nothing cropped or stretched) */
+@media (max-aspect-ratio:2/3){
+  .cover{aspect-ratio:auto;min-height:100svh}
+  .cover::before{background:url("images/hero-phone.jpg?v=1") center top/cover no-repeat,url("images/hero.jpg?v=3") center/cover no-repeat}
+}
+/* Very tall phones (about 9:19.5 and taller): use the extra-tall artwork. Missing files simply fall back to the next image. */
+@media (max-aspect-ratio:1/2){
+  .cover::before{background:url("images/hero-phone-tall.jpg?v=1") center top/cover no-repeat,url("images/hero-phone.jpg?v=1") center top/cover no-repeat,url("images/hero.jpg?v=3") center/cover no-repeat}
+}
+/* Bottom of the cover melts into the parchment page */
+/* Parchment fade sits behind the garland, so the garland's lower edge dissolves into the page */
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--W)*.36);z-index:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(243,233,207,0) 0,rgba(243,233,207,.5) 55%,var(--parchment) 100%)}
+.cover-inner{position:relative;z-index:2;padding:0 1rem;transform:translateY(9%);text-shadow:0 0 14px rgba(243,233,207,.9),0 0 4px rgba(243,233,207,.8)}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,calc(var(--W)*.135),5.8rem);line-height:1;margin:.25em 0;color:var(--cover-ink)}
+.small{letter-spacing:.18em;font-size:clamp(.85rem,calc(var(--W)*.04),1.2rem);font-weight:400;margin:0;color:var(--cover-ink)}
+.small:last-child{font-size:clamp(.95rem,calc(var(--W)*.048),1.4rem);margin-top:.3em}
+.scroll-hint{display:block;position:absolute;bottom:calc(2.6rem + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:3;
+  text-align:center;color:var(--cover-ink);font-size:.85rem;font-weight:500;letter-spacing:.2em;
+  text-shadow:0 0 10px rgba(243,233,207,1),0 0 4px rgba(243,233,207,1),0 0 2px rgba(243,233,207,1)}
+.scroll-hint::after{content:"";display:block;width:1rem;height:.9rem;margin:.55rem auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21S3 14.800 3 8.800C3 5.200 5.400 3 8.200 3c1.800 0 3.100 1 3.800 2.200C12.700 4 14 3 15.800 3 18.600 3 21 5.200 21 8.800 21 14.800 12 21 12 21z' fill='%237A2230' stroke='%23C8A04A' stroke-width='1.200'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:heartbeat 2.8s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.scroll-hint::after{animation:none}}
+
+.block{max-width:640px;margin:0 auto;padding:5rem 1.5rem;text-align:center}
+.block{position:relative}
+/* Decorative arch from the artwork, sitting on each divider line */
+.block + .block::before{content:"";position:absolute;top:0;left:50%;width:150px;height:105px;
+  transform:translate(-50%,-50%);background:url("images/divider-arch.jpg") center/contain no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%);
+  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 100%)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,7vw,3rem);margin:0 0 1rem;color:var(--emerald)}
+.lead{font-family:var(--serif);font-size:1.5rem;margin:0 0 2rem}
+
+.countdown{display:flex;justify-content:center;gap:2rem}
+.countdown div{display:flex;flex-direction:column}
+.countdown b{font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--burgundy)}
+.countdown span{font-size:.85rem}
+
+.photos{display:block;max-width:460px}
+.photos img{display:block;width:100%;height:auto;max-height:78svh;margin:0 auto;object-fit:contain;
+  /* soft edges, but only a thin fade so nobody is cut off; multiply lets light areas take on the page colour */
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);
+  mask-composite:intersect;
+  mix-blend-mode:multiply;filter:sepia(.12) saturate(.95)}
+.wide{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:1.5rem;border:1px solid var(--gold);padding:6px;background:var(--parchment-deep)}
+
+.timeline{list-style:none;padding:0;margin:0 0 1.5rem;text-align:left;display:inline-block}
+.timeline li{padding:.5rem 0;border-bottom:1px solid var(--gold);font-family:var(--serif);font-size:1.3rem}
+.timeline time{display:inline-block;width:5rem;color:var(--burgundy);font-family:var(--sans);font-size:1rem}
+
+.btn{display:inline-block;padding:.9rem 2rem;border:1px solid var(--emerald);color:var(--emerald);text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--emerald);color:var(--parchment)}
+footer{text-align:center;padding:4rem 0 0;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--emerald)}
+footer p{margin:0;padding:0 1rem}
+/* Floral banner from the artwork; its top edge fades into the parchment */
+footer::after{content:"";display:block;margin-top:2.5rem;aspect-ratio:1086/438;background:url("images/footer-florals.jpg") center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 28%);mask-image:linear-gradient(to bottom,transparent 0,#000 28%)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+
+/* ---------- Bottom garland and slow bloom ---------- */
+.art{position:absolute;inset:0;z-index:1;pointer-events:none}
+@media (min-aspect-ratio:3/4){.art{inset:0 auto 0 50%;width:calc(100svh*.75);transform:translateX(-50%)}}
+.garland{position:absolute;left:0;bottom:0;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to top,transparent 0,rgba(0,0,0,.5) 9%,#000 22%);mask-image:linear-gradient(to top,transparent 0,rgba(0,0,0,.5) 9%,#000 22%)}
+.f{position:absolute;aspect-ratio:1;bottom:calc(var(--W)*var(--y)*.01333);transform:translate(-50%,50%) rotate(var(--r)) scaleX(var(--m));filter:drop-shadow(0 2px 3px rgba(15,25,15,.35))}
+.b{position:absolute;inset:0;animation:grow 3.8s cubic-bezier(.25,.1,.2,1) var(--d) both}
+.s{position:absolute;inset:0;animation:sway 13s ease-in-out calc(var(--d) + 3.8s) infinite alternate}
+.s img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.s .bud{animation:fbud 3.8s ease-in-out var(--d) both}
+.s .half{animation:fhalf 3.8s ease-in-out var(--d) both}
+.s .open{animation:fopen 3.8s ease-in-out var(--d) both}
+@keyframes grow{0%{opacity:0;transform:rotate(-38deg) scale(.7)}18%{opacity:1}100%{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes fbud{0%{opacity:1;transform:scale(.6)}30%{opacity:1}55%{opacity:0;transform:scale(.85)}100%{opacity:0;transform:scale(.85)}}
+@keyframes fhalf{0%,22%{opacity:0;transform:scale(.72)}50%{opacity:1}68%{opacity:1}92%,100%{opacity:0;transform:scale(1)}}
+@keyframes fopen{0%,58%{opacity:0;transform:scale(.82)}100%{opacity:1;transform:scale(1)}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){
+  .b,.s,.s img{animation:none!important}.b{opacity:1}.s .bud,.s .half{display:none}.s .open{opacity:1}}
+
+@media (max-width:420px){.small{letter-spacing:.12em}}
+
+
+/* ---------- Music button ---------- */
+.music{position:fixed;top:calc(.8rem + env(safe-area-inset-top,0px));right:.8rem;z-index:20;width:42px;height:42px;padding:0;border-radius:50%;
+  border:1px solid var(--gold);background:rgba(243,233,207,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:var(--burgundy);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(40,30,10,.25)}
+.music svg{display:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.music[data-s="idle"] .i-note,.music[data-s="on"] .i-on,.music[data-s="off"] .i-off{display:block}
+.music[data-s="idle"]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);animation:musicring 2.6s ease-out infinite}
+@keyframes musicring{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.music[data-s="idle"]::after{animation:none}}
+
+
+/* ---------- Intro (video + tap to open) ---------- */
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on body>*:not(.intro){visibility:hidden}
+html.intro-on .art *{animation-play-state:paused!important}
+.intro{position:fixed;inset:0;z-index:100;background:#181100;opacity:1;transition:opacity 1.3s ease;visibility:visible!important;cursor:pointer}
+.intro.leave{opacity:0;pointer-events:none}
+.intro.leave .intro-names,.intro.leave .intro-tap{opacity:0;transition:opacity .35s ease}
+.intro-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (min-aspect-ratio:3/4){.intro-v{object-fit:contain}}
+.intro-names{position:absolute;left:0;right:0;bottom:15%;text-align:center;color:#EBD59A;opacity:0;transform:translateY(10px);
+  transition:opacity 1.8s ease,transform 1.8s ease;text-shadow:0 2px 16px rgba(0,0,0,.75)}
+.intro.show-names .intro-names{opacity:1;transform:none}
+.intro-names h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,12vw,4.4rem);line-height:1;margin:.25em 0}
+.intro-small{letter-spacing:.2em;font-size:.85rem;margin:0}
+.intro-tap{position:absolute;left:0;right:0;bottom:calc(5% + env(safe-area-inset-bottom,0px));text-align:center;color:#EBD59A;
+  letter-spacing:.25em;font-size:.8rem;margin:0;opacity:0;transition:opacity 1s ease}
+.intro.ready .intro-tap{opacity:.9;animation:taplight 2.6s ease-in-out infinite}
+@keyframes taplight{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.intro.ready .intro-tap{animation:none}}
+
+/* During the intro the music icon floats above it, so one tap starts the music from the beginning */
+html.intro-on .music{visibility:visible!important;z-index:101;background:rgba(24,17,0,.55);color:#EBD59A;border-color:rgba(235,213,154,.65)}
+html.intro-on .music[data-s="idle"]::after{border-color:#EBD59A}
+
+/* Intro gate: icon hidden until the video begins; small note under "Tap to begin" */
+html.intro-gate .music{visibility:hidden!important}
+.intro-note{display:block;margin-top:.7em;font-size:.68rem;letter-spacing:.16em;opacity:.7}
+
+
+/* ---------- Bible verse at the top of the cover ---------- */
+.verse{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--W)*.25);width:calc(var(--W)*.6);margin:0;z-index:2;
+  text-align:center;color:var(--cover-ink);text-shadow:0 0 12px rgba(243,233,207,.95),0 0 4px rgba(243,233,207,.9)}
+.verse p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,calc(var(--W)*.05),1.5rem);line-height:1.35}
+.verse cite{display:block;margin-top:.6em;font-family:var(--sans);font-style:normal;font-weight:400;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+@media (max-aspect-ratio:2/3){.verse{top:calc(var(--W)*.34)}}
+@media (max-aspect-ratio:1/2){.verse{top:calc(var(--W)*.40)}}
+
+@media (max-aspect-ratio:1/2){
+  .cover h1{font-size:clamp(2.8rem,calc(var(--W)*.155),6.2rem)}
+  .cover-inner{transform:translateY(3%)}
+}
+
+
+/* ---------- Looping photo gallery with heart arrows ---------- */
+.g{position:relative}
+.g-track{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--parchment);overscroll-behavior-x:contain}
+.g-track::-webkit-scrollbar{display:none}
+.g-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.g-btn{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:2;-webkit-tap-highlight-color:transparent}
+.g-prev{left:-10px;--rot:90deg}
+.g-next{right:-10px;--rot:-90deg}
+.g-btn svg{width:17px;height:16px;fill:#7A2230;stroke:#C8A04A;stroke-width:1.5;transform:rotate(var(--rot));filter:drop-shadow(0 1px 2px rgba(40,25,10,.3));animation:arrowbeat 2.8s ease-in-out infinite}
+@keyframes arrowbeat{0%,100%{transform:rotate(var(--rot)) scale(1)}50%{transform:rotate(var(--rot)) scale(1.18)}}
+.g-btn:active svg{transform:rotate(var(--rot)) scale(.9)}
+@media (prefers-reduced-motion:reduce){.g-btn svg{animation:none}.g-track{scroll-behavior:auto}}
+
+
+/* ---------- Engagement line, "Where" cards, smaller family note ---------- */
+.engage{margin:-.2rem 0 1rem;font-family:var(--sans);font-size:.9rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--burgundy)}
+.note h2{font-size:clamp(1.5rem,5.4vw,2rem);margin-bottom:.7rem}
+.note .lead{font-size:1.08rem;line-height:1.65;max-width:30rem;margin:0 auto}
+
+.block.where{max-width:720px;padding-left:0;padding-right:0}
+.vwrap{position:relative}
+.venues{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 1.5rem;padding:.4rem 1.5rem 1rem;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.venues::-webkit-scrollbar{display:none}
+.venue{flex:0 0 min(78%,290px);scroll-snap-align:start;box-sizing:border-box;padding:1.5rem 1.1rem 1.6rem;border:1px solid var(--gold);
+  background:rgba(232,217,174,.4);display:flex;flex-direction:column;align-items:center;text-align:center}
+.venue-tag{margin:0 0 .5rem;font-size:.78rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy)}
+.venue-when{margin:0 0 .9rem;font-size:.95rem}
+.venue h3{margin:0 0 .35rem;font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.2;color:var(--emerald)}
+.venue-addr{margin:0 0 1.2rem;font-size:.95rem;flex:1}
+.venue .btn{padding:.7rem 1.4rem;font-size:.9rem}
+.vwrap .g-btn{top:42%}
+.vwrap .g-prev{left:-10px}.vwrap .g-next{right:-10px}
+.g-btn.off{opacity:0;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:.55rem;margin-top:.2rem}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.4;transition:opacity .3s,background .3s}
+.dots i.on{opacity:1;background:var(--burgundy)}
+
+@media (max-width:340px){.engage{letter-spacing:.12em;font-size:.8rem}}
+
+/* Wedding line: same look as the engagement line, a little larger; wraps cleanly if the screen is narrow */
+.engage.wedding{margin:.3rem auto 2rem;max-width:22rem;font-size:1.02rem;letter-spacing:.16em;line-height:1.7;text-wrap:balance}
+.engage.wedding span{white-space:nowrap}
+@media (max-width:340px){.engage.wedding{font-size:.92rem;letter-spacing:.12em}}
+
+/* ---------- Card versions (see versions.js) ---------- */
+html[data-only="wedding"] [data-for="engagement"],
+html[data-only="engagement"] [data-for="wedding"]{display:none!important}
+html[data-only="engagement"] .engage[data-for="engagement"]{margin:.3rem auto 1rem;font-size:1.02rem;letter-spacing:.16em}
+.venues.single{justify-content:center}
