@@ -9,7 +9,7 @@
   var de=document.documentElement; de.setAttribute('data-only',m);
   if(m==='engagement'){
     /* Text shown on the cover and the intro for the engagement-only version: edit here */
-    window.CARD_TEXT={ tag:'We\u2019re getting engaged', date:'24 April' };
+    window.CARD_TEXT={ tag:'We\u2019re getting engaged', date:'14 April' };
     document.title='Meenu & Rohin are getting engaged';
     document.addEventListener('DOMContentLoaded',function(){
       var t=document.querySelector('[data-cover="tag"]'), d=document.querySelector('[data-cover="date"]');
