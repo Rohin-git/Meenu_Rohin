@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meenu &amp; Rohin are getting married</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Meenu &amp; Rohin">
 <meta property="og:description" content="Join us in celebrating">
@@ -15,8 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=25">
 <script src="versions.js?v=2"></script>
+<script src="phase.js?v=1"></script>
 <script src="intro.js?v=12"></script>
 </head>
 <body>
@@ -36,14 +41,18 @@
 
 <main>
   <section class="block">
-    <h2>Save the date</h2>
-    <p class="engage" data-for="engagement">Engagement · 14 April · 11:30</p>
-    <p class="engage wedding" data-for="wedding"><span>Wedding ·</span> <span>19 April ·</span> <span>10:30</span></p>
-    <div class="countdown" id="countdown" data-for="wedding" aria-live="polite">
+    <h2 data-phase-show="before">Save the date</h2>
+    <h2 data-phase-show="day">Today is the day</h2>
+    <h2 data-phase-show="after">We’re married!</h2>
+    <p class="engage" data-for="engagement" data-phase-show="before">Engagement · 14 April · 11:30</p>
+    <p class="engage wedding" data-for="wedding" data-phase-show="before"><span>Wedding ·</span> <span>19 April ·</span> <span>10:30</span></p>
+    <div class="countdown" id="countdown" data-for="wedding" data-phase-show="before" aria-live="polite">
       <div><b id="d">0</b><span>days</span></div>
       <div><b id="h">0</b><span>hours</span></div>
       <div><b id="m">0</b><span>minutes</span></div>
     </div>
+    <p class="lead" data-phase-show="day">The celebration begins at 10:30.<br>We can’t wait to see you!</p>
+    <p class="lead" data-phase-show="after">Thank you for celebrating with us.<br>Your love and blessings made our day.</p>
   </section>
 
   <section class="block photos">
@@ -86,6 +95,12 @@
     </ul>
   </section>
 
+  <section class="block share">
+    <h2>Share your memories</h2>
+    <p class="lead">Took photos or videos at our wedding? We would love to see them.</p>
+    <a class="btn" href="#" target="_blank" rel="noopener">Add your photos</a>
+  </section>
+
   <section class="block note">
     <h2>Dear family and friends</h2>
     <p class="lead">We are so excited to celebrate this special occasion with you. Having the people we love most by our side means the world to us.
@@ -97,7 +112,7 @@
   <p>With love, Meenu &amp; Rohin</p>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 <script src="bloom.js?v=11"></script>
 <script src="music.js?v=12"></script>
 <script src="gallery.js?v=1"></script>

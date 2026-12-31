@@ -45,10 +45,11 @@ a{color:inherit}
 .cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,calc(var(--W)*.135),5.8rem);line-height:1;margin:.25em 0;color:var(--cover-ink)}
 .small{letter-spacing:.18em;font-size:clamp(.85rem,calc(var(--W)*.04),1.2rem);font-weight:400;margin:0;color:var(--cover-ink)}
 .small:last-child{font-size:clamp(.95rem,calc(var(--W)*.048),1.4rem);margin-top:.3em}
-.scroll-hint{display:block;position:absolute;bottom:calc(2.6rem + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:3;
-  text-align:center;color:var(--cover-ink);font-size:.85rem;font-weight:500;letter-spacing:.2em;
-  text-shadow:0 0 10px rgba(243,233,207,1),0 0 4px rgba(243,233,207,1),0 0 2px rgba(243,233,207,1)}
-.scroll-hint::after{content:"";display:block;width:1rem;height:.9rem;margin:.55rem auto 0;
+.scroll-hint{display:block;position:absolute;bottom:calc(2.6rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;z-index:3;
+  padding:.3rem .95rem .36rem;border-radius:999px;background:rgba(243,233,207,.35);border:1px solid rgba(200,160,74,.7);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 1px 6px rgba(40,30,10,.12);
+  text-align:center;color:var(--cover-ink);font-size:.75rem;font-weight:500;letter-spacing:.18em}
+.scroll-hint::after{content:"";display:block;width:.78rem;height:.7rem;margin:.3rem auto 0;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21S3 14.800 3 8.800C3 5.200 5.400 3 8.200 3c1.800 0 3.100 1 3.800 2.200C12.700 4 14 3 15.800 3 18.600 3 21 5.200 21 8.800 21 14.800 12 21 12 21z' fill='%237A2230' stroke='%23C8A04A' stroke-width='1.200'/%3E%3C/svg%3E") center/contain no-repeat;
   animation:heartbeat 2.8s ease-in-out infinite}
 @keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
@@ -221,3 +222,11 @@ html[data-only="wedding"] [data-for="engagement"],
 html[data-only="engagement"] [data-for="wedding"]{display:none!important}
 html[data-only="engagement"] .engage[data-for="engagement"]{margin:.3rem auto 1rem;font-size:1.02rem;letter-spacing:.16em}
 .venues.single{justify-content:center}
+
+/* ---------- Before / on / after the wedding (see phase.js) ---------- */
+[data-phase-show="day"],[data-phase-show="after"]{display:none}
+html[data-phase="day"] [data-phase-show="day"],html[data-phase="after"] [data-phase-show="after"]{display:block}
+html[data-phase="day"] [data-phase-show="before"],html[data-phase="after"] [data-phase-show="before"]{display:none}
+.share{display:none}
+html[data-phase="after"] .share.on{display:block}
+.share .lead{font-size:1.2rem;line-height:1.6;max-width:26rem;margin:0 auto 1.6rem}

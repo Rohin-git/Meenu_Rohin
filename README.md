@@ -33,22 +33,37 @@ Optional parameters (combine with `&`, for example `/?only=wedding&intro=0`):
 |---|---|
 | `intro=0` | Skip the intro |
 | `replay=1` | Show the intro again (it normally plays once per visit) |
+| `phase=before` / `day` / `after` | Preview the card as it will look before, on, or after the wedding (see *Wedding-day phases*) |
 | `v=N` | Cache-busting number for messaging apps, for example `?v=21`. It does not change the page |
 
 Elements are tagged in `index.html` with `data-for="engagement"` or `data-for="wedding"`. Elements without a tag are shown in every version.
+
+## Wedding-day phases
+
+The card changes by itself around the wedding, using India time (+05:30):
+
+| Phase | When | What guests see |
+|---|---|---|
+| Before | until midnight on the wedding day | Save the date, engagement and wedding lines, countdown |
+| Day | from midnight on the wedding day until 6 hours after the ceremony starts | "Today is the day" message |
+| After | after that | "We're married!" thank-you message, and the *Share your memories* section |
+
+The dates, the 6-hour window and the shared-album link are set at the top of `phase.js`. The *Share your memories* section stays hidden until `ALBUM_URL` is filled in. The engagement-only version is not affected. The messages themselves are in `index.html` (elements marked `data-phase-show`).
 
 ## Project structure
 
 ```
 index.html          Content: names, dates, verse, venues, schedule, photos
 style.css           All styling; colours and fonts are defined at the top (:root)
-script.js           Countdown to the ceremony
+script.js           Countdown to the ceremony (India time)
+phase.js            Before / on / after the wedding: switches the card automatically
 intro.js            Intro screen: still image, video, names, tap to open
 music.js            Background music and the mute button
 bloom.js            Garland and the flower bloom on the cover
 gallery.js          Looping photo gallery with heart arrows
 venues.js           Scrolling "Where" cards with arrows and dots
 versions.js         Selects the full / wedding-only / engagement-only version
+favicon.ico, icon-32.png, apple-touch-icon.png   Browser-tab and home-screen icons
 images/             Artwork, photos, link-preview picture
 video/              Intro video (intro.mp4, with intro.webm as a fallback)
 audio/              Background music (music.mp3)
@@ -59,7 +74,7 @@ audio/              Background music (music.mp3)
 | To change | Edit |
 |---|---|
 | Names | `index.html` (cover, footer), `intro.js` (intro screen), preview tags in `<head>` |
-| Wedding date and time | `index.html` (cover date, wedding line, "Where" card, "The day"), **`script.js`** (countdown target), `intro.js` (default intro text) |
+| Wedding date and time | `index.html` (cover date, wedding line, "Where" card, "The day"), **`script.js`** (countdown target), **`phase.js`** (wedding-day phases), `intro.js` (default intro text) |
 | Engagement date and time | `index.html` (engagement line and card), `versions.js` (cover and intro text for the engagement-only version) |
 | Bible verse | `index.html`, the `<blockquote class="verse">` block |
 | Venues and map links | `index.html`, the `<article class="venue">` cards |
@@ -116,6 +131,7 @@ git push
 
 - **Sound needs a tap.** Browsers block audio that starts on its own. The first tap on the intro screen starts the music and the video together; the speaker icon then mutes or unmutes. Music follows the device volume. On iPhones, the silent switch also mutes web audio.
 - **Reduced motion.** Guests with this setting skip the intro; the flowers appear already open, and pulsing animations stop.
+- **Not listed in search engines.** `index.html` carries a `noindex` tag, so the page is meant for people who have the link.
 - **Intro plays once per visit.** Use `?replay=1` to see it again.
 - **Missing media is handled.** If the video or audio fails to load, the intro or the music button hides itself and the card still works.
 
